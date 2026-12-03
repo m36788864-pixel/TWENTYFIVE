@@ -1,0 +1,153 @@
+/* ============================================================
+   TWENTYFIVE — OPS CENTER (ใช้ร่วมกับ gang.css)
+   ============================================================ */
+
+/* ---------- BANNER / COUNTDOWN ---------- */
+.banner-panel{
+  position:relative;overflow:hidden;
+  border-color:rgba(230,192,90,.38);
+  background:linear-gradient(120deg,rgba(230,192,90,.16),rgba(9,9,12,.96) 55%);
+}
+.banner-panel::after{
+  content:"25";position:absolute;right:24px;top:-34px;
+  font:900 130px Orbitron;color:rgba(230,192,90,.055);pointer-events:none;
+}
+.banner-main{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.banner-main h2{font-size:clamp(18px,2.4vw,26px);font-weight:800}
+.banner-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:linear-gradient(180deg,#f9e8b2,#dcb64c);color:#0a0a0c;font:700 10px Orbitron;letter-spacing:1.2px;
+}
+.banner-sub{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.7}
+.countdown{
+  font:800 clamp(26px,4vw,42px) Orbitron;letter-spacing:3px;color:var(--gold-strong);
+  text-shadow:0 0 28px rgba(230,192,90,.35);padding:10px 0 2px;
+}
+.countdown small{display:block;font:9px Orbitron;letter-spacing:2px;color:var(--muted);text-shadow:none;margin-top:6px}
+
+/* ---------- TOOLBAR / COMPACT FIELDS ---------- */
+.toolbar{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+label.field.compact{margin-bottom:0;min-width:150px}
+label.field.compact.grow{flex:1;min-width:220px}
+label.field.compact > span{font-size:11px;letter-spacing:.03em}
+label.field.compact input,label.field.compact select{padding:10px 12px;border-radius:11px}
+
+/* ---------- STATUS BUTTONS ---------- */
+.status-group{display:inline-flex;gap:5px;flex-wrap:wrap}
+.status-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+  border-radius:999px;padding:6px 11px;font:700 10px Kanit;transition:.18s;white-space:nowrap;
+}
+.status-btn:hover{color:#fff;border-color:var(--line-strong)}
+.status-btn.active[data-status="present"],.status-btn.active[data-status="in"],.status-btn.active[data-status="sent"]{
+  color:#b9f3d6;border-color:rgba(127,224,176,.55);background:var(--ok-dim);
+}
+.status-btn.active[data-status="late"]{color:#ffe3a6;border-color:rgba(232,197,106,.55);background:var(--warn-dim)}
+.status-btn.active[data-status="leave"],.status-btn.active[data-status="info"]{
+  color:#cfe6ff;border-color:rgba(143,199,255,.5);background:var(--info-dim);
+}
+.status-btn.active[data-status="absent"],.status-btn.active[data-status="out"],.status-btn.active[data-status="not"]{
+  color:#ffc4ba;border-color:rgba(224,138,124,.55);background:var(--bad-dim);
+}
+.draft-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:6px;box-shadow:0 0 10px rgba(230,192,90,.8)}
+
+/* ---------- TABLE TWEAKS ---------- */
+.table-wrap{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;min-width:680px}
+table.data th,table.data td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+table.data th{font:700 9px Orbitron;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;background:rgba(255,255,255,.02)}
+table.data tbody tr:hover{background:rgba(255,255,255,.025)}
+table.data td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty-input{width:74px;padding:7px 9px;border-radius:9px;text-align:center}
+.mini-avatar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#f8e7b0,#d5ae45);color:#0a0a0c;font:700 11px Orbitron;margin-right:8px;vertical-align:middle;flex:none}
+.mini-avatar img{width:100%;height:100%;object-fit:cover}
+.name-cell{display:flex;align-items:center;gap:4px;min-width:150px}
+
+/* ---------- CHART ---------- */
+.chart{display:flex;flex-direction:column;gap:9px;max-height:420px;overflow-y:auto;padding-right:6px}
+.chart-row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;font-size:12.5px}
+.chart-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-bar{height:11px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.chart-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#d5ae45,#f7e3a5);box-shadow:0 0 14px rgba(230,192,90,.25)}
+.chart-row.low .chart-bar i{background:linear-gradient(90deg,#a35d52,#e08a7c)}
+.chart-value{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.chart-row.low .chart-value{color:#ffc4ba}
+
+/* ---------- PLAN MAP ---------- */
+.plan-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.step-tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,14,.8)}
+.step-tabs button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:8px 14px;font:700 10px Orbitron;letter-spacing:.8px}
+.step-tabs button.active{background:linear-gradient(180deg,#f7e3a5,#dcb64c);color:#0a0a0c}
+.plan-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.plan-map-wrap{min-width:0}
+.plan-map{
+  position:relative;width:100%;aspect-ratio:16/10;min-height:380px;overflow:hidden;
+  border:1px solid rgba(230,192,90,.28);border-radius:1.1rem;
+  background:
+    radial-gradient(circle at 20% 76%,rgba(127,224,176,.18),transparent 24%),
+    radial-gradient(circle at 78% 24%,rgba(224,138,124,.2),transparent 24%),
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),
+    #07070b;
+  background-size:auto,auto,40px 40px,40px 40px,auto;
+  touch-action:none;
+}
+.plan-map::before,.plan-map::after{
+  position:absolute;font:700 10px Orbitron;letter-spacing:1.4px;pointer-events:none;
+}
+.plan-map::before{content:"RALLY ZONE";left:14px;bottom:12px;color:rgba(127,224,176,.65)}
+.plan-map::after{content:"ENEMY ZONE";right:14px;top:12px;color:rgba(224,138,124,.7)}
+.plan-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.plan-pin{
+  position:absolute;transform:translate(-50%,-50%);z-index:3;
+  min-width:74px;max-width:150px;padding:7px 9px;border-radius:12px;
+  border:1px solid var(--line-strong);background:rgba(10,10,14,.92);
+  color:var(--text);font:600 11px Kanit;text-align:center;cursor:grab;user-select:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);
+}
+.plan-pin:active{cursor:grabbing}
+.plan-pin.rally{border-color:rgba(127,224,176,.7);background:rgba(16,42,32,.94)}
+.plan-pin.enemy{border-color:rgba(224,138,124,.7);background:rgba(48,20,18,.94)}
+.plan-pin.member{border-color:rgba(230,192,90,.6)}
+.plan-pin.arrow-from{box-shadow:0 0 0 3px rgba(230,192,90,.55),0 10px 30px rgba(0,0,0,.55)}
+.plan-pin small{display:block;font:8px Orbitron;letter-spacing:1px;color:var(--muted);margin-top:2px}
+.plan-pin .pin-tools{display:flex;justify-content:center;gap:5px;margin-top:5px}
+.plan-pin .pin-tools button{border:0;border-radius:6px;padding:2px 6px;font:700 9px Kanit;background:rgba(255,255,255,.08);color:var(--muted)}
+.plan-pin .pin-tools button.on{background:var(--gold);color:#0a0a0c}
+.plan-pin.playing{animation:pinPulse 1.1s ease-in-out 3}
+@keyframes pinPulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 8px rgba(230,192,90,.28),0 10px 30px rgba(0,0,0,.55)}}
+.plan-side{max-height:520px;overflow:auto}
+.plan-step-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:12px}
+
+/* ---------- NOTIFICATION CARDS ---------- */
+.channel-grid,.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.channel-card,.sheet-card{border:1px solid var(--line);border-radius:1rem;padding:15px;background:rgba(255,255,255,.02)}
+.channel-card h3{font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.channel-card .preview{font:10px Orbitron;color:var(--muted);word-break:break-all;margin:10px 0;min-height:15px}
+.channel-card .sheet-name{font-size:11px;color:var(--gold-strong);margin-bottom:10px}
+.channel-card .btn-row{margin-top:0}
+.sheet-card b{display:block;font:700 11px Orbitron;color:var(--gold-strong);margin-bottom:6px}
+.sheet-card p{font-size:11.5px;color:var(--muted);line-height:1.6}
+.sheet-card .badge{margin-top:8px}
+#cfg-rounds{display:flex;flex-direction:column;gap:8px;width:100%}
+.round-row{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;margin-bottom:8px;align-items:center}
+#cfg-webhooks{display:flex;flex-direction:column;gap:9px;width:100%}
+.webhook-row{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center}
+.webhook-row > span{font-size:11.5px;color:#c9c9d1}
+.webhook-row .btn{padding:7px 10px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .grid-main,.split,.plan-layout{grid-template-columns:1fr}
+  .plan-map{min-height:320px}
+}
+@media (max-width:640px){
+  .login-wrap{grid-template-columns:1fr;gap:24px}
+  .login-features{grid-template-columns:1fr}
+  .top-links a{padding:7px 9px;font-size:8px}
+  .app-nav{position:static;border-radius:1rem}
+  .app-nav button{padding:9px 12px;font-size:8.5px}
+  label.field.compact{min-width:120px}
+  .chart-row{grid-template-columns:100px 1fr 52px;gap:8px}
+  .webhook-row{grid-template-columns:1fr}
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#040405">
+  <meta name="description" content="TWENTYFIVE — ระบบปฏิบัติการแก๊ง เช็คชื่อ กิจกรรม ส่งของ ค่าปรับ สรุป และวางแผน">
+  <title>TWENTYFIVE | OPS CENTER</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/gang.css">
+  <link rel="stylesheet" href="/ops.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">25</span>
+        <span>TWENTYFIVE<small>OPS CENTER</small></span>
+      </a>
+      <nav class="top-links">
+        <a href="/">หน้าแรก</a>
+        <a href="/board">บอร์ดของฉัน</a>
+        <a href="/gang">ระบบแก๊ง</a>
+        <a href="/ops" class="is-active keep">OPS</a>
+        <a href="/admin" class="keep">หลังบ้าน</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ================= LOGIN ================= -->
+    <section id="login-view" hidden>
+      <div class="login-wrap">
+        <div class="login-hero">
+          <p class="eyebrow"><span>TWENTYFIVE</span> // OPS CENTER</p>
+          <h1>บริหารทุกอย่าง<br>ใน<em>หน้าเดียว</em></h1>
+          <p class="muted">เช็คชื่อ กิจกรรม ส่งของ ค่าปรับ สรุปรายเดือน และวางแผนหน้าแผนที่ — แยกช่องแจ้งเตือนและแยก Google ชีตตามหมวด</p>
+          <div class="login-features">
+            <div class="login-feature"><b>ATTENDANCE</b><span>ติ๊ก มา / สาย / ลา / ขาด เรียกคนยังไม่เช็คได้ทันที</span></div>
+            <div class="login-feature"><b>ACTIVITY</b><span>แบ่งรอบเวลา ปรับคนไม่เข้าเป็นค่าปรับอัตโนมัติ</span></div>
+            <div class="login-feature"><b>DELIVERY</b><span>โควต้าเหล็ก / ทองแดง / ยา ต่อคน พร้อมทวงของ</span></div>
+            <div class="login-feature"><b>NOTIFY + SHEETS</b><span>Webhook ต่อหมวด และชีตต่อหมวด ไม่ปนกัน</span></div>
+          </div>
+        </div>
+        <div class="login-card">
+          <form id="ops-login-form">
+            <h2>เข้าสู่ระบบ OPS</h2>
+            <p class="panel-sub">ใช้ชื่อ IC + รหัสผ่านบอร์ดชุดเดียวกับ /gang</p>
+            <label class="field"><span>ชื่อ IC</span><input name="name" maxlength="80" autocomplete="username" required placeholder="ชื่อที่ใช้ในแก๊ง"></label>
+            <label class="field"><span>รหัสผ่าน</span><input name="password" type="password" autocomplete="current-password" required placeholder="รหัสผ่านจากแอดมิน"></label>
+            <div class="btn-row">
+              <button class="btn primary" type="submit">เข้าสู่ระบบ ↗</button>
+              <span id="ops-login-msg" class="message"></span>
+            </div>
+            <p class="hint" style="margin-top:16px">แอดมินเข้าสู่ระบบได้ที่ <a href="/apply#admin-login" style="color:var(--gold-strong)">หน้าสมัคร ↗</a> แล้วกลับมาที่หน้านี้</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APP ================= -->
+    <section id="app-view" hidden>
+      <div class="app-head">
+        <div>
+          <p class="eyebrow"><span>TWENTYFIVE</span> // <span id="ops-eyebrow">OVERVIEW</span></p>
+          <h1>สวัสดี <em id="ops-head-name">MEMBER</em></h1>
+          <p class="muted" id="ops-head-sub">ศูนย์ปฏิบัติการประจำวัน</p>
+        </div>
+        <div class="user-card">
+          <div class="user-avatar" id="ops-avatar">25</div>
+          <div class="user-meta">
+            <b id="ops-user-name">MEMBER</b>
+            <span><span id="ops-user-role" class="role-badge member">MEMBER</span></span>
+          </div>
+          <button class="btn ghost sm" id="ops-logout" type="button">ออก</button>
+        </div>
+      </div>
+
+      <nav class="app-nav" id="ops-nav">
+        <button type="button" data-view="home" class="active">🏠 หน้าแรก</button>
+        <button type="button" data-view="attendance">✅ เช็คชื่อ</button>
+        <button type="button" data-view="activity">🎯 กิจกรรม</button>
+        <button type="button" data-view="delivery">📦 ส่งของ</button>
+        <button type="button" data-view="fine">💸 ค่าปรับ</button>
+        <button type="button" data-view="summary">📊 สรุป</button>
+        <button type="button" data-view="plan">🗺️ วางแผน</button>
+        <button type="button" data-view="notify">🔔 แจ้งเตือน</button>
+      </nav>
+
+      <!-- ---------- HOME ---------- -->
+      <div class="view" id="view-home">
+        <section class="panel banner-panel pad-lg" id="home-banner"></section>
+        <div class="stat-grid" id="home-stats" style="margin-top:18px"></div>
+        <div class="grid-main" style="margin-top:18px">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>Activities วันนี้</h2><p class="panel-sub" style="margin:4px 0 0">ติดตามผลเข้า/ไม่เข้า แต่ละรอบ</p></div>
+              <button class="btn ghost sm" type="button" data-goto="activity">เปิดหน้ากิจกรรม ↗</button>
+            </div>
+            <div id="home-rounds" class="list"></div>
+          </section>
+          <aside class="stack">
+            <section class="panel">
+              <h2>นัดถัดไป</h2>
+              <p class="panel-sub">นับถอยหลังแบบเรียลไทม์</p>
+              <div id="home-countdown" class="countdown">--:--:--</div>
+            </section>
+            <section class="panel">
+              <h2>คนโดนเตือน</h2>
+              <p class="panel-sub">รายการล่าสุดจากระบบความประพฤติ</p>
+              <div id="home-warnings" class="list"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ---------- ATTENDANCE ---------- -->
+      <div class="view" id="view-attendance" hidden>
+        <section class="panel pad-lg">
+          <div class="panel-head">
+            <div><h2>เช็คชื่อรายวัน</h2><p class="panel-sub" style="margin:4px 0 0">ติ๊กทีละคนว่า มา / สาย / ลา / ขาด แล้วกดบันทึก</p></div>
+            <span class="badge gold" id="att-save-badge">DRAFT</span>
+          </div>
+          <div class="toolbar">
+            <label class="field compact"><span>วันที่</span><input type="date" id="att-date"></label>
+            <label class="field compact grow"><span>ค้นหาชื่อ</span><input type="search" id="att-search" placeholder="พิมพ์ชื่อเพื่อค้นหา..."></label>
+            <div class="btn-row">
+              <button class="btn primary sm" id="att-save" type="button">บันทึก</button>
+              <button class="btn sm" id="att-copy" type="button">คัดลอกเรียกคนที่ยังไม่เช็ค</button>
+              <button class="btn ghost sm" id="att-send" type="button">ส่งเข้า Discord</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="att-table"></div>
+        </section>
+      </div>
+
+      <!-- ---------- ACTIVITY ---------- -->
+      <div class="view" id="view-activity" hidden>
+        <section class="panel pad-lg">
+          <div class="panel-head">
+            <div><h2>ติดตามกิจกรรม</h2><p class="panel-sub" style="margin:4px 0 0">เลือกวันและรอบ ติ๊ก เข้า / ไม่เข้า / ลา ต่อคน</p></div>
+            <span class="badge" id="act-fine-badge">ปรับ 0</span>
+          </div>
+          <div class="toolbar">
+            <label class="field compact"><span>วันที่</span><input type="date" id="act-date"></label>
+            <label class="field compact"><span>รอบ</span><select id="act-round"></select></label>
+            <label class="field compact grow"><span>ค้นหาชื่อ</span><input type="search" id="act-search" placeholder="ค้นหาชื่อสมาชิก..."></label>
+          </div>
+          <div class="toolbar">
+            <div class="btn-row">
+              <button class="btn primary sm" id="act-save" type="button">บันทึกสถานะ</button>
+              <button class="btn bad sm" id="act-fine" type="button">ปรับคนไม่เข้า</button>
+              <button class="btn sm" id="act-copy" type="button">คัดลอกรายชื่อที่ยังไม่เข้า</button>
+              <button class="btn ghost sm" id="act-send" type="button">ส่งเข้า Discord</button>
+            </div>
+            <span class="muted" id="act-fine-note"></span>
+          </div>
+          <div class="table-wrap" id="act-table"></div>
+        </section>
+      </div>
+
+      <!-- ---------- DELIVERY ---------- -->
+      <div class="view" id="view-delivery" hidden>
+        <section class="panel pad-lg">
+          <div class="panel-head">
+            <div><h2>ส่งของรายวัน</h2><p class="panel-sub" style="margin:4px 0 0">โควต้าต่อคน: เหล็ก / ทองแดง / ยา — ติ๊ก ส่ง / ไม่ส่ง / ลา</p></div>
+            <span class="badge info" id="del-quota-badge">QUOTA</span>
+          </div>
+          <div class="toolbar">
+            <label class="field compact"><span>วันที่</span><input type="date" id="del-date"></label>
+            <label class="field compact grow"><span>ค้นหาชื่อ</span><input type="search" id="del-search" placeholder="ค้นหาชื่อสมาชิก..."></label>
+            <div class="btn-row">
+              <button class="btn primary sm" id="del-save" type="button">บันทึก</button>
+              <button class="btn sm" id="del-copy" type="button">คัดลอกรายชื่อคนที่ยังไม่ส่ง</button>
+              <button class="btn ghost sm" id="del-send" type="button">ส่งเข้า Discord</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="del-table"></div>
+        </section>
+      </div>
+
+      <!-- ---------- FINE ---------- -->
+      <div class="view" id="view-fine" hidden>
+        <div class="stat-grid" id="fine-stats"></div>
+        <div class="grid-main" style="margin-top:18px">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>รายการค่าปรับ</h2><p class="panel-sub" style="margin:4px 0 0">ยอดค้าง จ่ายแล้ว จำนวนคนค้าง พร้อมสาเหตุ</p></div>
+              <div class="btn-row">
+                <button class="btn sm" id="fine-copy" type="button">คัดลอกรายชื่อคนค้าง</button>
+                <button class="btn ghost sm" id="fine-send" type="button">ส่งทวงเข้า Discord</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="fine-table"></div>
+          </section>
+          <aside class="panel">
+            <h2>ปรับค่าปรับเพิ่ม</h2>
+            <p class="panel-sub">กรณีไม่ได้เกิดจากรอบกิจกรรม</p>
+            <form id="fine-form">
+              <label class="field"><span>สมาชิก</span><select id="fine-member" name="memberId" required></select></label>
+              <label class="field"><span>จำนวนเงิน</span><input id="fine-amount" name="amount" type="number" min="1" step="1" required placeholder="20000"></label>
+              <label class="field"><span>สาเหตุ</span><input id="fine-reason" name="reason" maxlength="300" required placeholder="เช่น ไม่เข้า Airdrop 21:00"></label>
+              <label class="field"><span>วันที่</span><input id="fine-date" name="date" type="date"></label>
+              <button class="btn primary" type="submit">เพิ่มรายการ</button>
+              <span class="message" id="fine-msg"></span>
+            </form>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ---------- SUMMARY ---------- -->
+      <div class="view" id="view-summary" hidden>
+        <section class="panel pad-lg">
+          <div class="panel-head">
+            <div><h2>สรุปรายเดือนอัตโนมัติ</h2><p class="panel-sub" style="margin:4px 0 0">% มาเฉลี่ย จำนวนวันเช็คชื่อ ยอดสาย/ขาด/เตือน และอันดับคนมาบ่อยสุด</p></div>
+            <div class="btn-row">
+              <label class="field compact"><span>เดือน</span><input type="month" id="sum-month"></label>
+              <button class="btn sm" id="sum-copy" type="button">คัดลอกสรุปเดือน</button>
+              <button class="btn ghost sm" id="sum-send" type="button">ส่งเข้า Discord</button>
+            </div>
+          </div>
+          <div class="stat-grid" id="sum-stats"></div>
+          <div class="grid-main" style="margin-top:18px">
+            <section>
+              <div class="panel">
+                <div class="panel-head"><div><h2>กราฟแท่งรายคน</h2><p class="panel-sub" style="margin:4px 0 0">⚠️ = คนที่มาน้อยกว่า 80%</p></div></div>
+                <div id="sum-chart" class="chart"></div>
+              </div>
+            </section>
+            <aside class="panel">
+              <h2>อันดับมาบ่อยสุด</h2>
+              <p class="panel-sub">เรียงตาม % มา</p>
+              <div id="sum-top" class="list"></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <!-- ---------- PLAN ---------- -->
+      <div class="view" id="view-plan" hidden>
+        <section class="panel pad-lg">
+          <div class="panel-head">
+            <div><h2>วางแผนหน้าแผนที่</h2><p class="panel-sub" style="margin:4px 0 0">ปักหมุด ลากลูกศร วางตัวละคร แล้วเล่นทีละขั้น</p></div>
+            <div class="btn-row">
+              <button class="btn primary sm" id="plan-save" type="button">บันทึกแผน</button>
+              <button class="btn sm" id="plan-play" type="button">เล่นขั้นนี้</button>
+              <button class="btn ghost sm" id="plan-play-all" type="button">เล่นทั้งแผน</button>
+            </div>
+          </div>
+          <div class="plan-toolbar">
+            <div class="btn-row">
+              <button class="btn sm" id="plan-add-rally" type="button">🏁 จุดรวมพล</button>
+              <button class="btn sm" id="plan-add-enemy" type="button">🎯 โซนศัตรู</button>
+              <label class="field compact"><span>เพิ่มตัวละคร</span><select id="plan-member-select"></select></label>
+              <button class="btn sm" id="plan-add-member" type="button">👤 วางตัวละคร</button>
+              <button class="btn sm" id="plan-arrow-mode" type="button">➤ วาดลูกศร</button>
+            </div>
+            <div class="step-tabs" id="plan-steps"></div>
+          </div>
+          <div class="plan-layout">
+            <div class="plan-map-wrap">
+              <div id="plan-map" class="plan-map">
+                <svg id="plan-arrows" class="plan-arrows" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                <div id="plan-pins"></div>
+              </div>
+              <p class="hint" style="margin:8px 0 0">ลากหมุดเพื่อย้ายตำแหน่ง · กด “วาดลูกศร” แล้วคลิกหมุดต้นทาง → ปลายทาง</p>
+            </div>
+            <aside class="panel plan-side">
+              <h3>ขั้นตอนปัจจุบัน</h3>
+              <p class="panel-sub" id="plan-step-hint">ติ๊ก “ขั้นนี้” บนหมุดที่เข้าร่วม แล้วกดบันทึก</p>
+              <div id="plan-step-pins" class="list"></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <!-- ---------- NOTIFY ---------- -->
+      <div class="view" id="view-notify" hidden>
+        <section class="panel pad-lg">
+          <div class="panel-head">
+            <div><h2>แยกช่องแจ้งเตือน + แยกชีต</h2><p class="panel-sub" style="margin:4px 0 0">แต่ละหมวดมี Discord Webhook และ Google ชีตของตัวเอง (เว้นช่องไว้ = ใช้ Webhook หลัก)</p></div>
+            <span class="badge gold" id="notify-main-badge">MAIN</span>
+          </div>
+          <div id="notify-channels" class="channel-grid"></div>
+        </section>
+
+        <div class="grid-main" style="margin-top:18px">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>ประวัติการแจ้งเตือน</h2><p class="panel-sub" style="margin:4px 0 0">ทุกข้อความที่ระบบส่งหรือทดสอบ</p></div>
+            </div>
+            <div class="table-wrap" id="notify-log"></div>
+          </section>
+          <aside class="stack">
+            <section class="panel">
+              <h2>ส่งข้อความเอง</h2>
+              <p class="panel-sub">เลือกช่องแล้วพิมพ์ข้อความ</p>
+              <form id="notify-form">
+                <label class="field"><span>ช่อง</span><select id="notify-channel" name="channel"></select></label>
+                <label class="field"><span>หัวข้อ</span><input id="notify-title" name="title" maxlength="120" placeholder="แจ้งเตือนด่วน"></label>
+                <label class="field"><span>ข้อความ</span><textarea id="notify-message" name="message" required placeholder="พิมพ์ข้อความ..."></textarea></label>
+                <button class="btn primary" type="submit">ส่งเข้า Discord</button>
+                <span class="message" id="notify-msg"></span>
+              </form>
+            </section>
+            <section class="panel" id="notify-settings-panel" hidden>
+              <h2>ตั้งค่าระบบ OPS</h2>
+              <p class="panel-sub">เฉพาะ Leader / Admin</p>
+              <form id="ops-settings-form">
+                <label class="field"><span>ป้ายประกาศ</span><input id="cfg-announcement" maxlength="200" placeholder="รวม 20:00 ห้ามขาด"></label>
+                <label class="field"><span>นัดถัดไป</span><input id="cfg-nextmeet" type="datetime-local"></label>
+                <label class="field"><span>ค่าปรับต่อคน</span><input id="cfg-fine" type="number" min="0" step="1"></label>
+                <div class="field">
+                  <span>รอบกิจกรรม</span>
+                  <div id="cfg-rounds"></div>
+                  <small class="muted">กำหนดได้ 2 รอบเท่านั้น: รอบที่ 1 เวลา 21:00 และรอบที่ 2 เวลา 23:00 (สามารถปรับเวลาได้)</small>
+                </div>
+                <div class="grid-2">
+                  <label class="field"><span>โควต้าเหล็ก</span><input id="cfg-iron" type="number" min="0"></label>
+                  <label class="field"><span>โควต้าทองแดง</span><input id="cfg-copper" type="number" min="0"></label>
+                </div>
+                <label class="field"><span>โควต้ายา</span><input id="cfg-medicine" type="number" min="0"></label>
+                <div class="field">
+                  <span>Webhook ต่อช่อง <span class="opt">เว้นว่าง = ไม่เปลี่ยน / กดล้างเพื่อใช้หลัก</span></span>
+                  <div id="cfg-webhooks"></div>
+                </div>
+                <button class="btn primary" type="submit">บันทึกการตั้งค่า</button>
+                <span class="message" id="cfg-msg"></span>
+              </form>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel" style="margin-top:18px">
+          <div class="panel-head"><div><h2>Google ชีตต่อหมวด</h2><p class="panel-sub" style="margin:4px 0 0">ส่งชีตเดี๋ยวนี้เพื่อตรวจสอบว่าแยกตามหมวดแล้ว</p></div></div>
+          <div id="notify-sheets" class="sheet-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts"></div>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" type="button" id="modal-close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+  <script src="/ops.js"></script>
+</body>
+</html>
